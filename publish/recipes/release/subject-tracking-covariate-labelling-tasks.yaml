@@ -1,5 +1,5 @@
 context:
-  name: subject-trajectory-covariate-labelling-tasks
+  name: subject-tracking-covariate-labelling-tasks
   version: ${{ env.get("HATCH_VCS_VERSION") }}
 
 package:

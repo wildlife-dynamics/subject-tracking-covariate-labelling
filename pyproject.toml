@@ -3,7 +3,7 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "subject-trajectory-covariate-labelling-tasks"
+name = "subject-tracking-covariate-labelling-tasks"
 dynamic = ["version"]
 description = "GEE covariate-labeling tasks for the covariate-labeling workflow."
 requires-python = ">=3.11"
@@ -12,14 +12,14 @@ dependencies = []
 
 # Makes @register()-decorated tasks discoverable by wt-registry by name.
 [project.entry-points."wt_registry"]
-subject_trajectory_covariate_labelling = "subject_trajectory_covariate_labelling.tasks"
+subject_tracking_covariate_labelling = "subject_tracking_covariate_labelling.tasks"
 
 [tool.hatch.version]
 source = "vcs"
 fallback-version = "0.0.0"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/subject_trajectory_covariate_labelling"]
+packages = ["src/subject_tracking_covariate_labelling"]
 
 # ---- pixi: local dev + the compile environment (replaces the old pixi.toml) ----
 [tool.pixi.workspace]

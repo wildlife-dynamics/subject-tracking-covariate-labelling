@@ -116,4 +116,4 @@ jobs:
 
   # test-workflows (dev/run-test-cases.sh) is not enabled yet: the mock test cases need
   # example-return files for this repo's own tasks (e.g. label-with-covariates.example-return.*)
-  # in subject-trajectory-covariate-labelling-tasks. Re-add the job from the template once they exist.
+  # in subject-tracking-covariate-labelling-tasks. Re-add the job from the template once they exist.
