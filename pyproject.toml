@@ -3,7 +3,7 @@ requires = ["hatchling", "hatch-vcs"]
 build-backend = "hatchling.build"
 
 [project]
-name = "subject-trajectory-covariate-labelling-tasks"
+name = "subject-tracking-covariate-labelling-tasks"
 dynamic = ["version"]
 description = "GEE covariate-labeling tasks for the covariate-labeling workflow."
 requires-python = ">=3.11"
@@ -12,31 +12,38 @@ dependencies = []
 
 # Makes @register()-decorated tasks discoverable by wt-registry by name.
 [project.entry-points."wt_registry"]
-subject_trajectory_covariate_labelling = "subject_trajectory_covariate_labelling.tasks"
+subject_tracking_covariate_labelling = "subject_tracking_covariate_labelling.tasks"
 
 [tool.hatch.version]
 source = "vcs"
 fallback-version = "0.0.0"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/subject_trajectory_covariate_labelling"]
+packages = ["src/subject_tracking_covariate_labelling"]
 
 # ---- pixi: local dev + the compile environment (replaces the old pixi.toml) ----
 [tool.pixi.workspace]
 channels = ["https://repo.prefix.dev/ecoscope-workflows-custom/", "https://repo.prefix.dev/ecoscope-workflows/", "conda-forge"]
-platforms = ["osx-arm64", "linux-64"]
+platforms = ["osx-arm64", "linux-64", "win-64"]
 
 [tool.pixi.dependencies]
-subject-trajectory-covariate-labelling-tasks = { version = "==0.3.8", channel = "https://repo.prefix.dev/ecoscope-workflows-custom/" }
+subject-tracking-covariate-labelling-tasks = { version = "==0.4.0rc1", channel = "https://repo.prefix.dev/ecoscope-workflows-custom/" }
 
 [tool.pixi.feature.compile.dependencies]
-wt-compiler = "*"
+wt-compiler = "==0.10.2"
 graphviz = "*"
 go-yq = "*"
+# pinned: ruff 0.17.x conda package breaks `python -m ruff` (used by wt-compiler), and
+# Python 3.15 only resolves to ruamel.yaml 0.17, which also breaks wt-compiler
+ruff = "<0.17"
+python = "3.14.*"
 
 [tool.pixi.feature.compile.tasks]
 register-graphviz = "dot -c"
 compile = { cmd = "wt-compiler compile --spec=spec.yaml --pkg-name-prefix=ecoscope-workflows --results-env-var=ECOSCOPE_WORKFLOWS_RESULTS --clobber --install", depends-on = ["register-graphviz"] }
+# Release compile for the Ecoscope Web catalog: GCP runtime (--variant=gcp) and a VERSION bump.
+# Must match .github/workflows/_recompile.yml exactly.
+compile-release = { cmd = "wt-compiler compile --spec=spec.yaml --pkg-name-prefix=ecoscope-workflows --results-env-var=ECOSCOPE_WORKFLOWS_RESULTS --no-progress --clobber --update --variant=gcp", depends-on = ["register-graphviz"] }
 
 [tool.pixi.environments]
 compile = ["compile"]

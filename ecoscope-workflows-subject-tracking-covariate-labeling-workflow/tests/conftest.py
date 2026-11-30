@@ -40,13 +40,13 @@ ARTIFACTS = Path(__file__).parent.parent
 SNAPSHOT_DIRNAME = ARTIFACTS.parent / "__results_snapshots__"
 SNAPSHOT_DIFF_OUTPUT_DIRNAME = ARTIFACTS.parent / "__diff_output__"
 TEST_CASES_YAML = ARTIFACTS.parent / "test-cases.yaml"
-MATCHSPEC_OVERRIDE = "ecoscope-workflows-subject-trajectory-covariate-labeling-workflow"
+MATCHSPEC_OVERRIDE = "ecoscope-workflows-subject-tracking-covariate-labeling-workflow"
 RESULTS_ENV_VAR = "ECOSCOPE_WORKFLOWS_RESULTS"
 IO_TASKS_IMPORTABLE_REFERENCES = [
     "ecoscope.platform.tasks.io.get_subjectgroup_observations",
     "ecoscope.platform.tasks.io.get_spatial_features_group",
-    "subject_trajectory_covariate_labelling.tasks.label_with_covariates",
-    "subject_trajectory_covariate_labelling.tasks.export_labeled_table",
+    "subject_tracking_covariate_labelling.tasks.label_with_covariates",
+    "subject_tracking_covariate_labelling.tasks.export_labeled_table",
 ]
 
 yaml = ruamel.yaml.YAML(typ="safe")

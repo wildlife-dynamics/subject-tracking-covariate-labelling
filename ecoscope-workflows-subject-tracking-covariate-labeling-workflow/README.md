@@ -5,8 +5,8 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: f5dfc43b675a7d117b0a514b30b6a04bee63adea494cef2d2d363cc070d558d9
-artifacts_sha256_strict: 723bae64bb947e54cb6c339709dd6bef8423d0b884a3e18876d69a58ed66bc9f
+artifacts_sha256_basic: bf9dcbde774d0d9b504e6f8e11d85905c0bfd325e3b15cadc3d2b5077478f12d
+artifacts_sha256_strict: 1ccfdf995ee65e1cde748eb52d5ce5c15097da4748b32d41eb61f1b14511f398
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
   name: ecoscope-platform
@@ -15,13 +15,13 @@ installed_requirements:
   name: pydeck
   version: {version: ==0.9.2}
 - channel: https://repo.prefix.dev/ecoscope-workflows-custom/
-  name: subject-trajectory-covariate-labelling-tasks
-  version: {version: ==0.3.8}
+  name: subject-tracking-covariate-labelling-tasks
+  version: {version: ==0.4.0rc1}
 params_sha256: 4d80142a24bf26ad38d105a0bc94adfc46a66589b39bac4a8093dfe7c50fc86f
-spec_sha256: 35a06d6890a75f64b6beaf13af29fe28d3bd74eebd6b44aab4c7c9938c417e61
+spec_sha256: b3b9ca93b59cfcdd5a572ba84defb0684d268d63c859ae8ca5310103ecfee125
 
 ```
 
-# ecoscope-workflows-subject-trajectory-covariate-labeling-workflow
+# ecoscope-workflows-subject-tracking-covariate-labeling-workflow
 
 ![](graph.png)

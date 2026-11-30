@@ -1,18 +1,26 @@
+# Real runs (mock_io: false) against the mep_dev EarthRanger and ecoscope_poc Earth Engine
+# connections, as in CI (.github/workflows/test.yml). Mock runs are not used because the
+# tasks package does not ship example-return files for its own tasks.
+
 all-grouper:
   name: All Grouper
-  description: Trajectory export with "all" (i.e. no) grouping.
+  description: Covariate labelling with no grouping.
+  mock_io: false
   params:
     workflow_details:
-      name: "Subject Trajectory Covariate Labelling"
-      description: "Full trajectory table (step length, speed, NSD) for download, plus NSD chart and summary tiles. No home-range/ETD."
+      name: "Subject Tracking Covariate Labelling"
+      description: "Covariate labelling with no grouping."
     er_client_name:
       data_source:
         name: "mep_dev"
+    gee_client_name:
+      data_source:
+        name: "ecoscope_poc"
     groupers:
       groupers: []
     time_range:
       since: "2015-01-01T00:00:00"
-      until: "2015-12-31T23:59:59"
+      until: "2015-01-31T23:59:59"
       timezone:
         label: "Africa/Nairobi (UTC+03:00)"
         tzCode: "Africa/Nairobi"
@@ -28,23 +36,38 @@ all-grouper:
         min_time_secs: 1.0
         max_speed_kmhr: 10.0
         min_speed_kmhr: 0.01
+    label_covariates:
+      covariates:
+        - name: elevation
+          image_id: USGS/SRTMGL1_003
+          band: elevation
+        - name: ndvi
+          image_collection_id: MODIS/061/MYD13A1
+          band: NDVI
+          scale_factor: 0.0001
+    export_table:
+      export_format: both
 
 value-grouper:
   name: Value Grouper
-  description: Trajectory export grouped by subject name.
+  description: Covariate labelling grouped by subject.
+  mock_io: false
   params:
     workflow_details:
-      name: "Subject Trajectory Covariate Labelling"
-      description: "Full trajectory table for download, per subject."
+      name: "Subject Tracking Covariate Labelling"
+      description: "Covariate labelling grouped by subject."
     er_client_name:
       data_source:
         name: "mep_dev"
+    gee_client_name:
+      data_source:
+        name: "ecoscope_poc"
     groupers:
-      groupers:
+      groupers: 
         - index_name: "subject_name"
     time_range:
       since: "2017-01-01T00:00:00"
-      until: "2017-03-31T23:59:59"
+      until: "2017-01-31T23:59:59"
       timezone:
         label: "UTC (UTC+00:00)"
         tzCode: "UTC"
@@ -60,23 +83,38 @@ value-grouper:
         min_time_secs: 1.0
         max_speed_kmhr: 10.0
         min_speed_kmhr: 0.01
+    label_covariates:
+      covariates:
+        - name: elevation
+          image_id: USGS/SRTMGL1_003
+          band: elevation
+        - name: ndvi
+          image_collection_id: MODIS/061/MYD13A1
+          band: NDVI
+          scale_factor: 0.0001
+    export_table:
+      export_format: both
 
 month-grouper:
   name: Month Grouper
-  description: Trajectory export with monthly grouping.
+  description: Covariate labelling grouped by month.
+  mock_io: false
   params:
     workflow_details:
-      name: "Subject Trajectory Covariate Labelling"
-      description: "Full trajectory table for download, by month."
+      name: "Subject Tracking Covariate Labelling"
+      description: "Covariate labelling grouped by month."
     er_client_name:
       data_source:
         name: "mep_dev"
+    gee_client_name:
+      data_source:
+        name: "ecoscope_poc"
     groupers:
-      groupers:
+      groupers: 
         - temporal_index: "%B"
     time_range:
       since: "2017-01-01T00:00:00"
-      until: "2017-03-31T23:59:59"
+      until: "2017-02-28T23:59:59"
       timezone:
         label: "UTC (UTC+00:00)"
         tzCode: "UTC"
@@ -92,38 +130,14 @@ month-grouper:
         min_time_secs: 1.0
         max_speed_kmhr: 10.0
         min_speed_kmhr: 0.01
-
-task-instance-error:
-  name: Task Instance Error
-  description: |
-    A demonstration of configuration that would raise a task instance error.
-    Specifically, `trajectory_segment_filter.min_length_meters` configuration is invalid.
-  raises: true
-  expected_status_code: 500
-  params:
-    workflow_details:
-      name: "Subject Trajectory Covariate Labelling"
-      description: "Full trajectory table for download."
-    er_client_name:
-      data_source:
-        name: "mep_dev"
-    groupers:
-      groupers: []
-    time_range:
-      since: "2017-01-01T00:00:00"
-      until: "2017-03-31T23:59:59"
-      timezone:
-        label: "UTC (UTC+00:00)"
-        tzCode: "UTC"
-        name: "(UTC+00:00) UTC"
-        utc: "+00:00"
-    subject_obs:
-      subject_group_name: "Ecoscope"
-    subject_traj:
-      trajectory_segment_filter:
-        min_length_meters: 0.001
-        max_length_meters: 0.002
-        max_time_secs: 1.001
-        min_time_secs: 1.0
-        max_speed_kmhr: 0.02
-        min_speed_kmhr: 0.01
+    label_covariates:
+      covariates:
+        - name: elevation
+          image_id: USGS/SRTMGL1_003
+          band: elevation
+        - name: ndvi
+          image_collection_id: MODIS/061/MYD13A1
+          band: NDVI
+          scale_factor: 0.0001
+    export_table:
+      export_format: both
