@@ -1,4 +1,4 @@
-# Subject Trajectory Covariate Labelling — User Guide
+# Subject Tracking Covariate Labelling — User Guide
 
 This workflow builds a subject **trajectory** from EarthRanger and labels every
 trajectory segment with one or more **Google Earth Engine (GEE) covariates** — a static
@@ -26,7 +26,7 @@ Two data-source connections, attached when you configure a run:
 
 In Ecoscope, open **Workflow Templates → Add Workflow Template**, paste the repository
 URL, and click **Add**. The card may show *Initializing…* while it compiles. It then
-appears as **Subject Trajectory Covariate Labelling**; click it to open the run form.
+appears as **Subject Tracking Covariate Labelling**; click it to open the run form.
 
 ## Step 2 — Fill the run form
 
