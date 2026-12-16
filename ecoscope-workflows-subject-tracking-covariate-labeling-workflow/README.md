@@ -5,12 +5,12 @@
 
 ```yaml
 # fingerprint:
-artifacts_sha256_basic: bf9dcbde774d0d9b504e6f8e11d85905c0bfd325e3b15cadc3d2b5077478f12d
-artifacts_sha256_strict: 1ccfdf995ee65e1cde748eb52d5ce5c15097da4748b32d41eb61f1b14511f398
+artifacts_sha256_basic: 7b165c4d1f5912d916891f30fc6520e66b7b63c466e96dfa75e7ec299ce14fa2
+artifacts_sha256_strict: a94115dcc6b0e50dba71c2340760512972a87a5f2e3a724a87f39e536d8268ab
 installed_requirements:
 - channel: https://repo.prefix.dev/ecoscope-workflows/
   name: ecoscope-platform
-  version: {version: ==2.28.0}
+  version: {version: ==2.49.1}
 - channel: conda-forge
   name: pydeck
   version: {version: ==0.9.2}
@@ -18,10 +18,11 @@ installed_requirements:
   name: subject-tracking-covariate-labelling-tasks
   version: {version: ==0.4.0rc1}
 params_sha256: 4d80142a24bf26ad38d105a0bc94adfc46a66589b39bac4a8093dfe7c50fc86f
-spec_sha256: b3b9ca93b59cfcdd5a572ba84defb0684d268d63c859ae8ca5310103ecfee125
+spec_sha256: e8266e907b116cea637cc855aad53ce764aabb48c6d50f4e26f41dcc794ce4d9
 
 ```
 
 # ecoscope-workflows-subject-tracking-covariate-labeling-workflow
 
 ![](graph.png)
+
